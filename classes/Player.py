@@ -1,16 +1,9 @@
-import miniworlds
-import miniworlds_physics
+import miniworlds as mw
+from miniworlds import Actor
 import math
 
 
-
-class Level1(miniworlds_physics.PhysicsWorld):
-    def on_setup(self):
-        self.size = (400,400)
-        self.camera.world_size = (1200, 400)
-        self.debug = False
-
-class Player(miniworlds.Actor):
+class Player(Actor):
     def on_setup(self):
         self.direction = "right"
         self.size = (80, 80)
@@ -20,13 +13,11 @@ class Player(miniworlds.Actor):
         self.physics.max_velocity_x = 200  # don't run faster than this
         self.physics.friction = 0.7
         self.moment = math.inf  # do not rotate
-        self.sensor = miniworlds.Sensor(self, positioning = "absolute", direction=180, distance = 40)
+        self.sensor = mw.Sensor(self, positioning = "absolute", direction=180, distance = 40)
         self.sensor.size = (40, 20)
         self.sensor.visible = True
         self.standing_costume = self.add_costume("images/alien_stand.png")
-        self.walking_costume = self.add_costume(
-            ["images/alien_walk1.png", "images/alien_walk2.png"]
-        )
+        self.walking_costume = self.add_costume(["images/alien_walk1.png", "images/alien_walk2.png"])
         self.jumping_costume = self.add_costume("images/alien_jump.png")
         self.old_velocity_x = 0
         self.was_standing = False
@@ -107,19 +98,3 @@ class Player(miniworlds.Actor):
     def start_jumping(self):
         self.switch_costume(self.jumping_costume)
         self.costume.is_rotatable = False
-       
-level = Level1() 
-
-c = miniworlds.Rectangle((0, 300), 400, 4)
-c.physics.simulation = "manual"
-c2 = miniworlds.Rectangle((400, 360), 400, 4)
-c2.direction = 10
-c2.physics.simulation = "manual"
-c2.physics.friction = 1
-
-c3 = miniworlds.Rectangle((400, 220), 80, 4)
-c3.direction = 10
-c3.physics.simulation = "manual"
-
-p = Player((20, 20))
-level.run()
